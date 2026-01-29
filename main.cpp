@@ -4,13 +4,15 @@
 int main()
 {
 
+    playerSheet aceng(new paladin());
+
     for (int i = 0; i < 2; i++ )
     {
-        std::cout   << "mage \t" << aceng.getCurrentLvl() << '\n'
+        std::cout   << aceng.getClassName()<<'\t' << aceng.getCurrentLvl() << '\n'
                     << "-XP \t:" << aceng.getCurrentXp() << "/" << aceng.nextLvl() << '\n'
-                    << "-Max Hp \t:" << aceng.getMaxHp() << "\n" 
-                    << "-Intelegence \t:"<< aceng.getIntelect() << "\n" 
-                    << "-Strenght \t:" << aceng.getStrenght()<< "\n";
+                    << "-Max Hp \t:" << aceng.getMaxAmount() << '\n'
+                    << "-Intelegence \t:"<< aceng.getIntelect() << '\n'
+                    << "-Strenght \t:" << aceng.getStrenght()<< '\n';
         aceng.expGain(400);
     }
 

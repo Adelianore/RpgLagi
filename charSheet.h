@@ -6,16 +6,23 @@
 #include <string>
 #include "counterMachine.h"
 #include "statBlock.h"
+#include "counterMachine.h"
 
+typedef uint16_t statType;
 typedef uint16_t expType;
 typedef uint16_t lvlType;
 
 
-class charSheet : public statBlock
+class charSheet
 {
     lvlType nextLvlAt = 100;
     lvlType currentLvl;
     expType currentXp;
+    statType intelect;
+    statType strenght;
+
+    std::string pcClass;
+
     
     bool lvlUp()
     {
@@ -36,17 +43,23 @@ class charSheet : public statBlock
     virtual std::string getClassName() = 0;
     virtual void statUpgrade() = 0;
 
-    lvlType nextLvl()
-    {
-        return nextLvlAt;
-    }
-
     charSheet()
     {
         currentLvl = 1;
         currentXp = 0;
         HP = std::make_unique<counterMachine>();
        
+    }
+
+    counterType getMaxAmount()
+    {
+      return  HP->getMaxAmount();
+    }
+
+
+    lvlType nextLvl()
+    {
+        return nextLvlAt;
     }
 
     void expGain(expType gaining)
@@ -65,23 +78,49 @@ class charSheet : public statBlock
         return currentXp;
     }
 
+    statType getIntelect()
+    {
+        return intelect;
+    }
+
+    statType getStrenght()
+    {
+        return strenght;
+    }
+
+    void setStat(statType i, statType s)
+    {
+        intelect = i;
+        strenght = s;
+    }
+
+    void increaseStat(statType i, statType s)
+    {
+        intelect += 1;
+        strenght += s;
+    }
 
     std::unique_ptr<counterMachine>HP;
-
 };
 
-class playerChar : public charSheet
+class playerSheet
 {
-    public :
-    
-
-
-
     private :
+    charSheet* pcClass;
 
+    public :
+    playerSheet(charSheet* v) : pcClass(v){}
+
+    lvlType getCurrentLvl() {return pcClass->getCurrentLvl(); }
+    lvlType nextLvl() {return pcClass->nextLvl();}
+    expType getCurrentXp() {return pcClass->getCurrentXp();}
+    counterType getMaxAmount(){return pcClass->HP->getMaxAmount();}
+    statType getStrenght(){return pcClass->getStrenght();}
+    statType getIntelect(){return pcClass->getIntelect();}
+    std::string getClassName(){return pcClass->getClassName();}
+
+    void expGain(expType gaining){pcClass->expGain(gaining);}    
 };
-
-
 
 class paladin : public charSheet
 {
@@ -89,13 +128,12 @@ class paladin : public charSheet
     static const counterType BASEHP = 15;
     static const statType BASEINT = 5;
     static const statType BASESTR = 5;
-    
+        
+
     void statUpgrade() override  
     {
         HP->setMaxAmount(BASEHP/2);
-        setInt(BASEINT/2);
-        setStr(BASESTR/2);
-        
+        increaseStat(BASEINT/2, BASESTR/2);
     }
 
     public :
@@ -110,13 +148,8 @@ class paladin : public charSheet
     {
         HP->setMaxAmount(BASEHP);
         HP->increaseBy(BASEHP);
-        setInt(BASEINT);
-        setStr(BASESTR);   
+        setStat(BASEINT, BASESTR);
     }
-
 };
-
-
-
 
 #endif

@@ -21,6 +21,12 @@ setiap class memiliki 25 point yang dialokasikan secara default sebagai berikut.
 -- intelect 5
 -- strenght 5
 
+## Charsheet
+- charSheet berisi setiap hal yang dibutuhkan sebuah karakter untuk berfungsi, seperti hp, mp, exp, dan statblock.
+
+- setiap sheet karakter yang unik akan mengwarisi karakteristik dari Charsheet karena dia adalah sheet karakter utama.
+
+
 # player character
 - player character terdiri dari statblock, Hp, MP, EXP, dan class.
 
